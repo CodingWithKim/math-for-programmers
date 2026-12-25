@@ -25,7 +25,7 @@
       .replace(/\[([^\]]+)\]\((#[^)\s]+)\)/g, '<a href="$2">$1</a>');
     return s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[+i]);
   }
-  const CALL = { why: '为什么要学', apply: '用来优化算法', pit: '常见的坑', recap: '带走这几句', eg: '手算一遍', plain: '说人话' };
+  const CALL = { why: tr('为什么要学', 'Why bother?'), apply: tr('用来优化算法', 'Make it faster'), pit: tr('常见的坑', 'Watch out'), recap: tr('带走这几句', 'Take this with you'), eg: tr('手算一遍', 'Work it by hand'), plain: tr('说人话', 'In plain English') };
 
   function parseEx(lines) {
     const ex = { q: '', level: 1, hints: [], steps: [], oops: [], options: null, answers: null, check: null };
@@ -93,7 +93,7 @@
           const h = items.map(t => `<li>${t.split('<br/>').map(inline).join('<br>')}</li>`).join('');
           out += ol ? `<ol>${h}</ol>` : `<ul>${h}</ul>`;
         }
-        else { const b = [l]; i++; while (i < lines.length && lines[i].trim() && !isSpecial(lines[i])) b.push(lines[i++]); out += `<p>${inline(b.join('\n')).replace(/\n/g, '')}</p>`; }
+        else { const b = [l]; i++; while (i < lines.length && lines[i].trim() && !isSpecial(lines[i])) b.push(lines[i++]); out += `<p>${inline(b.join('\n')).replace(/\n/g, EN ? ' ' : '')}</p>`; }
       }
       return out;
     }

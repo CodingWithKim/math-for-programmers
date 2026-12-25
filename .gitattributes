@@ -2,3 +2,4 @@
 *.skill binary
 index.html linguist-generated
 skill/math-for-programmers/references/** linguist-generated
+skill/math-for-programmers-en/references/** linguist-generated

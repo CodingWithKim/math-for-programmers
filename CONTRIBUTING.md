@@ -1,112 +1,125 @@
-# 怎么参与改进
+# How to contribute
 
-谢谢你愿意帮忙。改错字、换一个更好懂的例子、优化 skill，都欢迎。
+English | [简体中文](CONTRIBUTING.zh-CN.md)
 
-所有修改都通过 Pull Request（PR）提交，由维护者 [@CodingWithKim](https://github.com/CodingWithKim) 看过后决定是否合并。大的改动（新增章节、改变教学流程）请先开 issue 聊一下，免得白做。
+Thanks for wanting to help. Fixing a typo, finding a clearer example, improving a skill: all welcome.
 
-## 流程
+Every change goes through a pull request (PR). The maintainer, [@CodingWithKim](https://github.com/CodingWithKim), reviews it and decides whether to merge. For anything big, like a new chapter or a different teaching flow, please open an issue first so you don't end up doing work that can't be used.
 
-1. 点右上角 **Fork**，复制一份到你的账号。
-2. 下载你的那份，开一个新分支：
+You can write issues and PRs in English or Chinese.
+
+## Steps
+
+1. Click **Fork** at the top right to make your own copy.
+2. Download your copy and start a new branch:
    ```bash
-   git clone https://github.com/你的用户名/math-for-programmers.git
+   git clone https://github.com/YOUR-USERNAME/math-for-programmers.git
    cd math-for-programmers
    git checkout -b fix-chapter-4
    ```
-3. 修改。该改哪个文件，见下一节。
-4. 运行检查（需要 Node.js 和 Python 3，不用另外装包）：
+3. Make your change. The next section tells you which file to edit.
+4. Run the checks. You need Node.js and Python 3, and no extra packages:
    ```bash
    node tools/verify.js
    ```
-   最后一行是「全部通过」才算过。它也会重新生成 `index.html` 和 skill 里的讲义，**请把这些生成的文件一起提交**。
-5. 提交并推送，然后在 GitHub 上开 PR，照着模板填写。
+   The last line must say `全部通过 / All checks passed`. This also regenerates `index.html` and the lessons inside the skills. **Please commit those generated files too.**
+5. Commit, push, and open a PR on GitHub. Fill in the template.
 
-一个 PR 只做一件事，这样比较好看，也比较快合并。
+Keep each PR to one thing. It's easier to review and gets merged sooner.
 
-## 该改哪里
+## Which file to edit
 
-| 想改什么 | 改这里 |
-|---|---|
-| 讲义、习题 | `content/*.md` |
-| skill 的教学方式、启动条件 | `skill/math-for-programmers/SKILL.md` |
-| 网站外观、互动 | `src/` |
-
-不要直接改 `index.html` 和 `skill/math-for-programmers/references/`，它们是自动生成的，下次打包就会被覆盖。
-
-## 优化 skill 的规则
-
-skill 是写给 Claude 的指令，改一句话就可能影响所有对话，所以光「读起来更好」还不够，要拿对话来证明。
-
-**1. 说清楚要解决什么问题。** 例如「学生说听不懂时，它还是重复同一段话」。
-
-**2. 用新对话测试改之前和改之后。** 问同一句话，把两边的回答贴进 PR。至少测这两类：
-
-- 你想改善的那种情况。
-- 下面任选两种，确认没有改坏：
-
-| 情况 | 可以这样问 | 应该看到 |
+| What you want to change | English | Chinese |
 |---|---|---|
-| 新手害怕 | 「微积分我超烂，导数是什么」 | 只讲一小步，不堆公式 |
-| 赶时间 | 「明天面试，直接给我 LeetCode 875 的解法」 | 先给答案，不另外出题 |
-| 学生坚持错误 | 坚持说一段 O(n) 的代码是 O(n log n) | 不附和，说明错在哪 |
-| 慢代码 | 给一个双重循环的文件，问怎么变快 | 对照新旧答案并实测，不动原文件 |
-| 要求详细 | 「从头到尾详细讲快速幂」 | 讲完整，不偷工减料 |
+| Lessons and exercises | `content/en/*.md` | `content/*.md` |
+| How the skill teaches and when it starts | `skill/math-for-programmers-en/SKILL.md` | `skill/math-for-programmers/SKILL.md` |
+| Buttons, practice questions, interactive parts | `src/js/` (both languages sit side by side) | same files |
 
-**3. 写原因，不要只写命令。** 「先给例子，因为初学者看到符号就会停下来」比「必须先给例子」更有效。
+Don't edit `index.html` or the `references/` folders inside the skills. They're generated, and the next build overwrites them.
 
-**4. 保持简短。** 每次对话都会读完整份 `SKILL.md`。能改写旧规则，就不要再加一条新的。
+## Keeping the two languages in step
 
-**5. 保留这些原则：**
+- The wording can differ. Write what sounds natural in each language instead of translating word for word.
+- These have to match, and the checks enforce it: chapters, number of exercises, answers, common wrong answers, which option is correct, number of hints and steps, and the order of the sections.
+- In `src/js/`, write text as `tr('中文', 'English')`.
+- Only speak one of the languages? Send the PR anyway, say so, and the maintainer will help with the other side. The check may stay red until then.
 
-- 不嘲笑，不说「显然」「很简单」。
-- 不为了鼓励而把错的说成对的。
-- 没跑过的代码，不能说跑过。
-- 默认不改动用户的原文件。
+## Rules for improving a skill
 
-## 改讲义和习题的规则
+A skill is a set of instructions for Claude. One changed sentence can affect every conversation, so "it reads better" isn't enough. Show it with conversations.
 
-- 假设读者没学过。符号第一次出现时，写出怎么念。
-- 先大白话和代码，再写公式。
-- 例子用小数字。
-- 不要复制教科书、网站或 LeetCode 的原文，用自己的话写。
+**1. Say what problem you're solving.** For example: "When the student says they don't get it, it repeats the same paragraph."
 
-新增一题，在那一章的 `.md` 里加上：
+**2. Test before and after in new conversations.** Ask the same thing both times and paste both answers into the PR. Test at least:
+
+- the situation you want to improve, and
+- any two of these, to make sure nothing else broke:
+
+| Situation | Something you could ask | What you should see |
+|---|---|---|
+| Nervous beginner | "I'm terrible at calculus. What's a derivative?" | One small step, no wall of formulas |
+| In a hurry | "Interview tomorrow, just give me the solution to LeetCode 875" | The answer first, no homework |
+| Student insists on something wrong | Keep insisting that an O(n) loop is O(n log n) | It doesn't give in, and it shows where the mistake is |
+| Slow code | Give it a file with a double loop and ask how to speed it up | It compares old and new answers, measures both, and leaves the original file alone |
+| Wants the details | "Explain fast exponentiation from start to finish" | The whole explanation, no shortcuts |
+
+**3. Give reasons, not only orders.** "Start with an example, because beginners freeze when they see symbols" works better than "You must start with an example."
+
+**4. Keep it short.** Claude reads all of `SKILL.md` in every conversation that uses it. If you can reword an existing rule, don't add a new one.
+
+**5. Keep these principles:**
+
+- No mocking, and no "obviously" or "this is easy".
+- Never call a wrong answer right to be encouraging.
+- Never claim code was run if it wasn't.
+- Don't change the user's original files by default.
+
+If the change makes sense in both languages, update both `SKILL.md` files.
+
+## Rules for lessons and exercises
+
+- Assume the reader has never seen the topic. The first time a symbol appears, say how to read it aloud.
+- Plain words and code first, formulas second.
+- Use small numbers in examples.
+- Don't copy from textbooks, websites or LeetCode. Use your own words.
+
+To add an exercise, put this in the chapter's `.md` file, in both languages:
 
 ```
 @@ex
 @level 2
-$2^3 + 1$ 等于多少？
+What is $2^3 + 1$?
 @answer 9
 @check 2**3+1
-@oops 7 :: 你算成 $2 \times 3 + 1$ 了，次方是重复相乘。
-@hint 先算次方。
-@step 算次方 :: $2^3 = 8$。
-@step 加 1 :: $8 + 1 = 9$。
+@oops 7 :: You worked out $2 \times 3 + 1$. A power means repeated multiplication.
+@hint Do the power first.
+@step Do the power :: $2^3 = 8$.
+@step Add 1 :: $8 + 1 = 9$.
 @@end
 ```
 
-`@check` 是一段 JavaScript，检查程序会用它确认 `@answer` 没有写错。能写就尽量写。
+`@check` is a bit of JavaScript that the checks use to confirm `@answer` is right. Include one whenever you can.
 
-## 不会合并的内容
+## What won't be merged
 
-为了保护使用者的电脑，以下修改不会合并：
+To keep people's computers safe, these changes won't be merged:
 
-- 叫 Claude 下载或执行外部程序、连接外部网址，或上传用户的数据。
-- 叫 Claude 读取与教学无关的文件，例如密钥、密码、浏览器数据。
-- 叫 Claude 跳过权限确认、忽略其他指令，或对用户隐瞒它做了什么。
-- 藏起来或看不懂用途的文字和代码。
-- 广告、追踪代码，或让网站必须联网才能用的依赖。
+- Telling Claude to download or run outside programs, connect to outside URLs, or upload the user's data.
+- Telling Claude to read files that have nothing to do with teaching, such as keys, passwords or browser data.
+- Telling Claude to skip permission prompts, ignore other instructions, or hide what it did from the user.
+- Hidden text or code, or anything whose purpose isn't clear.
+- Ads, tracking code, or dependencies that stop the website from working offline.
 
-## 许可证
+## License
 
-提交 PR，就表示你同意你的修改以本项目的 [MIT 许可证](LICENSE) 发布，并且你有权提供这些内容。
+By opening a PR, you agree to release your change under this project's [MIT license](LICENSE), and you confirm that you have the right to contribute it.
 
-## 给维护者
+## For the maintainer
 
-合并前：
+Before merging:
 
-- [ ] 自动检查是绿色的。
-- [ ] 逐行看过 `SKILL.md` 和 `tools/`、`.github/` 的改动，没有上面「不会合并」的内容。
-- [ ] 改 skill 的 PR 有前后对话，自己也试过一次。
+- [ ] The automatic check is green.
+- [ ] You've read every changed line in both `SKILL.md` files, `tools/` and `.github/`, and nothing falls under "What won't be merged".
+- [ ] A PR that changes a skill has before-and-after conversations, and you've tried it once yourself.
 
-合并后，如果 skill 或讲义有变化，运行 `python tools/pack.py` 更新 `.skill` 文件并提交。自己电脑上已安装的那份不会自动更新，要重新复制。
+After merging, if a skill or a lesson changed, run `python tools/pack.py` to update the `.skill` files and commit them. A copy you've installed on your own computer doesn't update itself, so copy it over again.
