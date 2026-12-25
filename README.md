@@ -1,5 +1,11 @@
 # 程序员的数学作业本
 
+[![网站：打开](https://img.shields.io/badge/%E7%BD%91%E7%AB%99-%E6%89%93%E5%BC%80-2ea44f)](https://codingwithkim.github.io/math-for-programmers/)
+[![自动检查状态](https://github.com/CodingWithKim/math-for-programmers/actions/workflows/verify.yml/badge.svg)](https://github.com/CodingWithKim/math-for-programmers/actions/workflows/verify.yml)
+[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#安装-skill)
+![语言：中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87-red)
+[![许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-blue)](LICENSE)
+
 写给**会写代码、但数学基础几乎为零**的人。从「Σ 就是 for 循环」讲起，一路讲到怎么用数学把算法变快。
 
 **[打开网站，直接开始学](https://codingwithkim.github.io/math-for-programmers/)**
